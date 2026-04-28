@@ -1,64 +1,31 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { THEMES } from '../themes'
 
-const A4_HEIGHT_MM = 297
-const PADDING_MM = 20
-const CONTENT_HEIGHT_MM = A4_HEIGHT_MM - 2 * PADDING_MM
+const PAGE_BREAK_MARKER = '---page---'
 
 function PreviewPanel({ markdown, theme }) {
   const themeInfo = THEMES[theme] || THEMES.academic
-  const [pages, setPages] = useState([{ content: markdown, pageNum: 1 }])
-  const containerRef = useRef(null)
-  const measureRef = useRef(null)
 
-  const splitContentIntoPages = useCallback((content) => {
-    if (!content.trim()) {
-      return [{ content: '', pageNum: 1 }]
+  const splitByPageBreaks = (content) => {
+    if (!content.includes(PAGE_BREAK_MARKER)) {
+      return [{ content, isFirstPage: true }]
     }
 
-    const sections = content.split(/(?=^#{1,3}\s)/gm)
-    const result = []
-    let currentPage = ''
-    let currentHeight = 0
+    const parts = content.split(new RegExp(`\\s*${PAGE_BREAK_MARKER}\\s*`, 'g'))
+    return parts.map((part, index) => ({
+      content: part.trim(),
+      isFirstPage: index === 0
+    })).filter(page => page.content.length > 0)
+  }
 
-    const estimatedHeightPerLine = 6
-    const paddingLines = 3
-
-    sections.forEach((section) => {
-      if (!section.trim()) return
-
-      const lines = section.trim().split('\n').length
-      const sectionHeight = (lines + paddingLines) * estimatedHeightPerLine
-
-      if (currentHeight + sectionHeight > CONTENT_HEIGHT_MM && currentPage) {
-        result.push({ content: currentPage.trim(), pageNum: result.length + 1 })
-        currentPage = section
-        currentHeight = sectionHeight
-      } else {
-        currentPage += (currentPage ? '\n\n' : '') + section
-        currentHeight += sectionHeight
-      }
-    })
-
-    if (currentPage.trim()) {
-      result.push({ content: currentPage.trim(), pageNum: result.length + 1 })
-    }
-
-    return result.length > 0 ? result : [{ content: markdown, pageNum: 1 }]
-  }, [markdown])
-
-  useEffect(() => {
-    const newPages = splitContentIntoPages(markdown)
-    setPages(newPages)
-  }, [markdown, splitContentIntoPages])
+  const pages = splitByPageBreaks(markdown)
 
   const renderPage = (page, index) => (
     <div 
       key={index} 
       className="a4-page" 
-      id={index === 0 ? 'preview-page' : `preview-page-${index}`}
+      id={`preview-page-${index}`}
     >
       <div className={`preview-content ${themeInfo.className}`}>
         <ReactMarkdown
@@ -117,16 +84,14 @@ function PreviewPanel({ markdown, theme }) {
           {page.content}
         </ReactMarkdown>
       </div>
-      {pages.length > 1 && (
-        <div className="page-number">
-          第 {page.pageNum} 页 / 共 {pages.length} 页
-        </div>
-      )}
+      <div className="page-number page-number-preview">
+        第 {index + 1} 页 / 共 {pages.length} 页
+      </div>
     </div>
   )
 
   return (
-    <div className="preview-container" ref={containerRef}>
+    <div className="preview-container">
       {pages.map((page, index) => renderPage(page, index))}
     </div>
   )

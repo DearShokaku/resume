@@ -666,11 +666,19 @@
   color: #a78bfa;
 }
 
+/* 导出PDF时隐藏页码的类 */
+.page-number-hidden .page-number,
+.page-number-hidden .page-number-preview {
+  display: none !important;
+}
+
 /* ==================== 打印样式 ==================== */
 @media print {
   .toolbar,
   .editor-container,
-  .preview-header {
+  .preview-header,
+  .page-number,
+  .page-number-preview {
     display: none;
   }
 

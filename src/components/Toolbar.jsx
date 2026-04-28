@@ -8,6 +8,11 @@ function Toolbar({ currentTheme, onThemeChange }) {
     if (pages.length === 0) return
 
     try {
+      const pageNumbers = document.querySelectorAll('.page-number, .page-number-preview')
+      pageNumbers.forEach(el => {
+        el.style.display = 'none'
+      })
+
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -36,9 +41,19 @@ function Toolbar({ currentTheme, onThemeChange }) {
         pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight)
       }
 
+      pageNumbers.forEach(el => {
+        el.style.display = ''
+      })
+
       pdf.save('resume.pdf')
     } catch (error) {
       console.error('Failed to export PDF:', error)
+      
+      const pageNumbers = document.querySelectorAll('.page-number, .page-number-preview')
+      pageNumbers.forEach(el => {
+        el.style.display = ''
+      })
+      
       alert('导出PDF失败，请重试')
     }
   }
