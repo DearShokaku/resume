@@ -4,18 +4,10 @@ import { jsPDF } from 'jspdf'
 
 function Toolbar({ currentTheme, onThemeChange }) {
   const handleExportPDF = async () => {
-    const element = document.getElementById('preview-page')
-    if (!element) return
+    const pages = document.querySelectorAll('[id^="preview-page"]')
+    if (pages.length === 0) return
 
     try {
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-      })
-
-      const imgData = canvas.toDataURL('image/png')
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -23,9 +15,27 @@ function Toolbar({ currentTheme, onThemeChange }) {
       })
 
       const imgWidth = 210
-      const imgHeight = (canvas.height * imgWidth) / canvas.width
+      const imgHeight = 297
 
-      pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight)
+      for (let i = 0; i < pages.length; i++) {
+        const page = pages[i]
+        
+        const canvas = await html2canvas(page, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff',
+        })
+
+        const imgData = canvas.toDataURL('image/png')
+        
+        if (i > 0) {
+          pdf.addPage()
+        }
+        
+        pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight)
+      }
+
       pdf.save('resume.pdf')
     } catch (error) {
       console.error('Failed to export PDF:', error)
