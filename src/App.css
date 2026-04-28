@@ -1,0 +1,403 @@
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f0f0;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #2c3e50;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.toolbar h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.theme-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-selector label {
+  font-size: 0.9rem;
+}
+
+.theme-selector select {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #34495e;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.theme-selector select:hover {
+  background-color: #4a6580;
+}
+
+.export-btn {
+  padding: 6px 16px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.export-btn:hover {
+  background-color: #2980b9;
+}
+
+.editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ccc;
+  min-width: 300px;
+}
+
+.editor-header {
+  padding: 10px 15px;
+  background-color: #e0e0e0;
+  font-weight: 600;
+  border-bottom: 1px solid #ccc;
+}
+
+.editor {
+  flex: 1;
+  resize: none;
+  border: none;
+  padding: 15px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  background-color: #fafafa;
+  outline: none;
+}
+
+.preview-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  min-width: 300px;
+  background-color: #d0d0d0;
+  padding: 20px;
+}
+
+.preview-header {
+  padding: 10px 15px;
+  background-color: #e0e0e0;
+  font-weight: 600;
+  border-bottom: 1px solid #ccc;
+}
+
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background-color: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.preview-content {
+  padding: 20mm;
+  height: 100%;
+}
+
+/* 主题样式 */
+.theme-academic {
+  font-family: 'Times New Roman', 'SimSun', serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+.theme-academic h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 8px;
+}
+
+.theme-academic h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.theme-academic h3 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+.theme-academic p {
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+.theme-academic ul, .theme-academic ol {
+  margin-bottom: 10px;
+  padding-left: 20px;
+}
+
+.theme-academic li {
+  margin-bottom: 5px;
+}
+
+.theme-academic hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 15px 0;
+}
+
+.theme-academic strong {
+  font-weight: bold;
+}
+
+.theme-minimal {
+  font-family: 'Helvetica Neue', 'Arial', 'PingFang SC', sans-serif;
+  color: #444;
+  line-height: 1.7;
+}
+
+.theme-minimal h1 {
+  font-size: 32px;
+  font-weight: 300;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.theme-minimal h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.theme-minimal h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+.theme-minimal p {
+  margin-bottom: 12px;
+}
+
+.theme-minimal ul, .theme-minimal ol {
+  margin-bottom: 12px;
+  padding-left: 18px;
+}
+
+.theme-minimal li {
+  margin-bottom: 6px;
+}
+
+.theme-minimal hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 20px 0;
+}
+
+.theme-minimal strong {
+  font-weight: 600;
+}
+
+.theme-modern {
+  font-family: 'Inter', 'SF Pro Display', 'PingFang SC', sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+.theme-modern h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #2d3748;
+}
+
+.theme-modern h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 28px;
+  margin-bottom: 16px;
+  color: #4a5568;
+  position: relative;
+  padding-left: 12px;
+}
+
+.theme-modern h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 2px;
+}
+
+.theme-modern h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  color: #2d3748;
+}
+
+.theme-modern p {
+  margin-bottom: 12px;
+}
+
+.theme-modern ul, .theme-modern ol {
+  margin-bottom: 12px;
+  padding-left: 20px;
+}
+
+.theme-modern li {
+  margin-bottom: 6px;
+}
+
+.theme-modern hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 24px 0;
+}
+
+.theme-modern strong {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.theme-elegant {
+  font-family: 'Georgia', 'Palatino Linotype', 'Songti SC', serif;
+  color: #333;
+  line-height: 1.8;
+}
+
+.theme-elegant h1 {
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 10px;
+  text-align: center;
+  letter-spacing: 4px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.theme-elegant h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 1px;
+  background-color: #999;
+}
+
+.theme-elegant h2 {
+  font-size: 18px;
+  font-weight: normal;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: #555;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+.theme-elegant h3 {
+  font-size: 16px;
+  font-weight: normal;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.theme-elegant p {
+  margin-bottom: 12px;
+  text-indent: 2em;
+}
+
+.theme-elegant ul, .theme-elegant ol {
+  margin-bottom: 12px;
+  padding-left: 2em;
+}
+
+.theme-elegant li {
+  margin-bottom: 6px;
+}
+
+.theme-elegant hr {
+  border: none;
+  border-top: 1px dashed #ddd;
+  margin: 20px 0;
+}
+
+.theme-elegant strong {
+  font-weight: 600;
+}
+
+/* 打印样式 */
+@media print {
+  .toolbar,
+  .editor-container,
+  .preview-header {
+    display: none;
+  }
+
+  .app,
+  .main-content,
+  .preview-container {
+    background: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .a4-page {
+    width: 100%;
+    min-height: auto;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .preview-content {
+    padding: 0;
+  }
+}
